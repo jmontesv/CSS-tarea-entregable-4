@@ -1,0 +1,31 @@
+@use './../abstracts/variables'  as *;
+@use './../abstracts/mixins'  as *;
+
+body {
+    background-color: $black;
+    font-size: 18px;
+    background-image: url("/images/circular-figure.png"), url("/images/oval.png"), url("/images/circular-figure-2.png");
+    background-repeat: no-repeat;
+    background-position: -210px 140px, 320px 250px, 200px 1350px;
+
+    @include breakpoint(tablet) {
+        background-position: -190px 70px, 500px 500px, 600px 1050px;
+    }
+
+    @include breakpoint(desktop) {
+        background-image: url("/images/circular-figure.png"), url("/images/oval.png"), url("/images/circular-figure-3.png");
+        background-position: -20px 100px, 500px 500px, 1145px 900px;
+    }
+}
+
+main {
+    padding: 0 15px;
+
+    @include breakpoint(tablet) {
+        padding: 0 30px;
+    }
+
+    @include breakpoint(desktop) {
+        padding: 0 140px;
+    }
+}

@@ -1,0 +1,62 @@
+@use './../abstracts/variables'  as *;
+@use './../abstracts/mixins'  as *;
+
+
+section.hero {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    row-gap: 25px;
+
+    @include breakpoint(tablet) {
+        position: absolute;
+        top: 100px;
+        align-items: start;
+        row-gap: 40px;
+    }
+
+    h1 {
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 40px;
+        color: $white;
+        text-align: center;
+
+        @include breakpoint(tablet) {
+            font-size: 72px;
+            font-weight: 700;
+            letter-spacing: -2.05px;
+            line-height: 72px;
+            text-align: left;
+            max-width: 443px;
+        }
+
+        @include breakpoint(desktop) { 
+            font-size: 88px;
+            line-height: 88px;
+            letter-spacing: -2.5px;
+            max-width: 800px;
+        }
+
+        span {
+            border-bottom: 4px solid $green;
+        }
+    }
+    
+    p {
+        font-size: 16px;
+        line-height: 26px;
+        font-weight: 500;
+        text-align: center;
+        color: $gray;
+        margin-top: 10px;
+
+        @include breakpoint(tablet) {
+            text-align: left;
+            max-width: 400px;
+            font-size: 18px;
+            line-height: 28px;
+        }
+    }
+}

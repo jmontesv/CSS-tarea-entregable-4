@@ -1,0 +1,155 @@
+@use './../abstracts/variables'  as *;
+@use './../abstracts/mixins'  as *;
+
+section.contact {
+    background-color: $darkGray;
+    margin: 0 -15px;
+    padding-top: 40px;
+    display: flex;
+    flex-direction: column;
+    row-gap: 20px;
+    background-image: url("/images/circular-figure.png");
+    background-repeat: no-repeat;
+    background-position: -250px 320px;
+
+    @include breakpoint(tablet) {
+        background-position: -260px 450px;
+    }
+
+    @include breakpoint(tablet) {
+        padding-top: 120px;
+        padding-left: 120px;
+        padding-right: 120px;
+        margin: 0 -30px;
+    }
+
+    @include breakpoint(desktop) {
+        margin: 0 -140px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 180px;
+        background-position: -120px 350px;
+    }    
+
+    h2 {
+        text-align: center;
+        color: $white;
+        font-size: 40px;
+        font-weight: 700;
+        letter-spacing: -1.14px;
+        line-height: 40px;
+
+        @include breakpoint(tablet) {
+            font-size: 72px;
+            line-height: 72px;
+            letter-spacing: -2.05px;
+        }
+
+        @include breakpoint(desktop) {
+            grid-row: 1 / 2;
+            grid-column: 1 / 2;
+            text-align: left;
+            font-size: 88px;
+            line-height: 88px;
+            letter-spacing: -2.5px;
+        }
+    }
+
+    p {
+        text-align: center;
+        font-size: 16px;
+        line-height: 26px;
+        letter-spacing: 0;
+        color: $gray;
+        padding: 0 15px;
+
+        @include breakpoint(desktop) {
+            grid-row: 2 / 2;
+            grid-column: 1 / 2;
+            text-align: left;
+            margin-top: -120px;
+            margin-bottom: 200px;
+            padding: 0;
+            font-size: 18px;
+            line-height: 28px;
+            max-width: 450px;
+        }
+    }
+
+    form {
+        padding: 0 15px;
+        display: flex;
+        flex-direction: column;
+        row-gap: 20px;
+
+        @include breakpoint(desktop) {
+            grid-row: 1 / 2;
+            grid-column: 2 / 3;
+        }
+
+        input {
+            appearance: none;
+            border: 0;
+            background-color: transparent;
+            color: $white;
+            border-bottom: 1px solid $white;
+            padding-left: 12px;
+            padding-bottom: 12px;
+
+            &:valid {
+                border-bottom-color: green;
+            }
+
+            &:invalid:not(:placeholder-shown) { 
+                border-bottom-color: red;
+            }
+
+            &:invalid:not(:placeholder-shown) ~ .error-message {
+                display: block;
+            }
+        }
+
+        input:focus {
+            outline: none;
+        }
+
+        .error-message {
+            display: none;
+            font-size: 14px;
+            color: red;
+            margin-top: 5px;
+        }
+
+        textarea {
+            border: 0;
+            background-color: transparent;
+            color: $white;
+            border-bottom: 1px solid $white;
+            padding-left: 12px;        
+
+            &:focus {
+                outline: none;
+            }   
+        }
+
+        a {
+            align-self: flex-end;   /* solo el botón a la derecha */
+        }
+    }
+
+    hr {
+        margin-top: 65px;
+
+        @include breakpoint(tablet) {
+            margin-left: -120px;
+            margin-right: -120px;
+        }
+
+         @include breakpoint(desktop) {
+            margin-left: 0;
+            margin-right: 0;
+            grid-column: 1 / -1;
+            margin-top: 0;
+        }
+    }
+}

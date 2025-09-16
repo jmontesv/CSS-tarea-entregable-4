@@ -1,0 +1,74 @@
+@use './../abstracts/variables'  as *;
+@use './../abstracts/mixins'  as *;
+
+
+section.tecnologies {
+    position: relative;
+    margin-top: 80px;
+    margin-bottom: 80px;
+
+    @include breakpoint(tablet) {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        hr {
+            grid-column: 1 / -1; // hace que ocupe todo el ancho
+        }
+    }
+
+    @include breakpoint(desktop) {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+    
+    hr {
+        border: none;
+        height: 2px;
+        background-color: $white;
+    }
+
+    hr:last-child {
+        @include breakpoint(tablet) {
+            display: none;
+        }
+    }
+
+    article {
+        margin-top: 40px;
+        text-align: center;
+
+        @include breakpoint(tablet) {
+            text-align: left;
+        }
+
+        h3 {
+            font-size: 32px;
+            line-height: 40px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            color: $white;
+
+            @include breakpoint(tablet) {
+                font-size: 48px;
+                letter-spacing: -1.5px; 
+                line-height: 56px;     
+            }
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 26px;
+            font-weight: 500;
+            color: $white;
+
+            @include breakpoint(tablet) {
+                font-size: 18px;
+                line-height: 28px;
+                color: $gray;
+                margin-top: 15px;
+            }
+        }
+    }
+
+    article:last-of-type {
+        margin-bottom: 40px;
+    }
+}

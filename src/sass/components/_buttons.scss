@@ -1,0 +1,18 @@
+@use './../abstracts/variables'  as *;
+@use './../abstracts/mixins'  as *;
+
+.btn-primary {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2.29px;
+    text-transform: uppercase;
+    border-bottom: 2px solid $green;
+    color: $white;
+    padding-bottom: 10px;
+    width: max-content;
+
+    &:hover {
+        cursor: pointer;
+        color: $green;
+    }
+}
